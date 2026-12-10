@@ -3,6 +3,9 @@
 
 automatic_backups/*
 
+# この Mac だけの設定（公開しないフォルダ名など）
+*.local
+
 # General
 .DS_Store
 .AppleDouble

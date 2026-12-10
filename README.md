@@ -39,8 +39,10 @@
 | Shift+Ctrl+SpaceをSlack MuteとSuperwhisperに変更 | `shift + control + space` | `shift + 英数 + space` + `shift + control + space` |
 | Arcを起動または前面化 | `かな + 1` | `/usr/bin/open -a 'Arc.app'` |
 | iTermを起動または前面化 | `かな + 2` | `/usr/bin/open -a 'iTerm.app'` |
-| cmuxを起動または前面化 | `かな + 3` | `/usr/bin/open -a 'cmux.app'` |
+| アカウントAのOrcaを起動または前面化 | `かな + 3` | `/bin/sh ~/.config/karabiner/scripts/focus-orca a` |
+| アカウントBのOrcaを起動または前面化 | `かな + 4` | `/bin/sh ~/.config/karabiner/scripts/focus-orca b` |
 | Slackを起動または前面化 | `かな + 5` | `/usr/bin/open -a 'Slack.app'` |
+| cmuxを起動または前面化 | `かな + 6` | `/usr/bin/open -a 'cmux.app'` |
 | Obsidianを起動または前面化 | `かな + e` | `/usr/bin/open -a 'Obsidian.app'` |
 | Caps LockをControlに変更 | `caps_lock` | `control` |
 | F3をMission Controlに変更 | `F3` | `Mission Control` |
@@ -49,3 +51,27 @@
 | F6をキーボード輝度アップに変更 | `F6` | `illumination_increment` |
 | F9を早送りに変更 | `F9` | `fastforward` |
 <!-- shortcuts-table:end -->
+
+## Orca を前面に出すキー（かな + 3、かな + 4）
+
+Orca を 2 つのアカウント（A と B）で使い分けています。2 つの Orca は、同じ `/Applications/Orca.app` を、データの置き場所だけ変えて起動したものです。`open -a 'Orca.app'` ではどちらが前面に出るかを選べないため、`scripts/focus-orca` が起動中のプロセスを見分けて前面に出します。
+
+| 引数 | 前面に出す Orca | データの置き場所（`~/Library/Application Support` の下のフォルダ） |
+|------|----------------|------------------|
+| `a` | アカウント A | `orca`（Orca の既定）。`focus-orca.local` に `a=名前` を書けば替えられます |
+| `b` | アカウント B | `focus-orca.local` の `b=名前` で指定します |
+
+`scripts/focus-orca.local` は Git の管理外のファイルです。フォルダの名前を公開しないために分けています。新しい Mac では、次の形で作ります。
+
+```
+b=<アカウント B のデータの置き場所のフォルダ名>
+```
+
+見分ける手順は次のとおりです。
+
+1. Orca は起動すると、データの置き場所に `SingletonLock` というリンクを作ります。リンクの指す先は「ホスト名-PID」の形の文字列です。
+2. `scripts/focus-orca` は、引数に合うデータの置き場所のリンクから PID を読みます。
+3. `ps` でその PID が Orca 本体のものかを確かめてから、前面に出します。異常終了で古いリンクが残り、同じ番号を別のプロセスが使っている場合に備えた確認です。
+4. その Orca が動いていなければ、Orca の CLI（`Orca.app/Contents/Resources/bin/orca open`）で起動してから前面に出します。
+
+`SingletonLock` は、Orca の土台である Chromium が二重起動を防ぐために使う内部の仕組みです。Orca の版が上がってこの形が変わると、キーを押しても何も起きなくなります。そのときは `scripts/focus-orca` の PID の読み方を直します。

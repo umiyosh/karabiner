@@ -1,0 +1,70 @@
+#!/bin/sh
+# アカウント A またはアカウント B の Orca を前面に出す。動いていなければ起動する。
+# 使い方: focus-orca a | b
+#
+# 2 つの Orca は同じ /Applications/Orca.app を、データの置き場所だけ変えて起動している
+# （ORCA_USER_DATA_PATH で指定する）。`open -a Orca.app` ではどちらが前に出るか決まらないので、
+# データの置き場所にある SingletonLock（Chromium が「ホスト名-PID」を指すリンクとして置く）
+# から PID を取り、その PID を前面に出す。
+#
+# データの置き場所は ~/Library/Application Support の下のフォルダで、名前は
+# このスクリプトと同じ場所の focus-orca.local（Git の管理外）に「a=名前」「b=名前」の形で書く。
+# a は書かなければ Orca の既定の orca を使う。
+
+app=/Applications/Orca.app
+bin="$app/Contents/MacOS/Orca"
+conf="$(dirname "$0")/focus-orca.local"
+
+case "$1" in
+  a) dir=orca ;;
+  b) dir= ;;
+  *)
+    echo "usage: focus-orca a|b" >&2
+    exit 2
+    ;;
+esac
+
+if [ -r "$conf" ]; then
+  while IFS='=' read -r key value; do
+    [ "$key" = "$1" ] && dir=$value
+  done <"$conf"
+fi
+
+case "$dir" in
+  '' | */* | .*)
+    echo "focus-orca: $conf に $1 のデータの置き場所の名前がありません" >&2
+    exit 1
+    ;;
+esac
+
+data="$HOME/Library/Application Support/$dir"
+
+# このデータの置き場所で動いている Orca の PID を出す。動いていなければ何も出さない。
+running_pid() {
+  target=$(/usr/bin/readlink "$data/SingletonLock" 2>/dev/null)
+  pid=${target##*-}
+  case "$pid" in
+    '' | *[!0-9]*) return ;;
+  esac
+  # 異常終了で古いリンクが残り、PID が別のプロセスに使い回されている場合に備えて、実体も確かめる。
+  if [ "$(/bin/ps -o comm= -p "$pid" 2>/dev/null)" = "$bin" ]; then
+    echo "$pid"
+  fi
+}
+
+pid=$(running_pid)
+
+if [ -z "$pid" ]; then
+  # 動いていない。Orca の CLI で、このデータの置き場所の Orca を起動する。
+  # CLI は前面に出さないので、起動の後に前面に出す。
+  ORCA_USER_DATA_PATH="$data" "$app/Contents/Resources/bin/orca" open >/dev/null 2>&1
+  pid=$(running_pid)
+fi
+
+[ -n "$pid" ] || exit 1
+
+exec /usr/bin/osascript -l JavaScript -e "
+  ObjC.import('AppKit');
+  var app = \$.NSRunningApplication.runningApplicationWithProcessIdentifier($pid);
+  app.activateWithOptions(\$.NSApplicationActivateAllWindows | \$.NSApplicationActivateIgnoringOtherApps);
+" >/dev/null

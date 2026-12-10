@@ -252,6 +252,8 @@ def friendly_description(from_text: str, to_text: str) -> str | None:
         ("¥", "option + ¥"): "¥をAlt+¥に変更",
         ("option + ¥", "¥"): "Alt+¥を¥に変更",
         ("英数 + e", "英数 + a → 英数 + c → ~/dotfiles/bin/mgv"): "英数+EでVimで編集",
+        ("かな + 3", "/bin/sh ~/.config/karabiner/scripts/focus-orca a"): "アカウントAのOrcaを起動または前面化",
+        ("かな + 4", "/bin/sh ~/.config/karabiner/scripts/focus-orca b"): "アカウントBのOrcaを起動または前面化",
         ("shift + control + space", "shift + 英数 + space + shift + control + space"): "Shift+Ctrl+SpaceをSlack MuteとSuperwhisperに変更",
         ("shift + 英数 + s", "マウス第5ボタン"): "Aqua Voiceのハンズフリー起動 (SecureInput回避、docs/adr/0001)",
         ("caps_lock", "control"): "Caps LockをControlに変更",

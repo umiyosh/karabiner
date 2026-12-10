@@ -494,7 +494,7 @@
                         ]
                     },
                     {
-                        "description": "Option app launcher: Arc, iTerm, cmux, Slack, Obsidian",
+                        "description": "Option app launcher: Arc, iTerm, Orca, Slack, cmux, Obsidian",
                         "manipulators": [
                             {
                                 "from": {
@@ -517,7 +517,15 @@
                                     "key_code": "3",
                                     "modifiers": { "mandatory": ["option"] }
                                 },
-                                "to": [{ "shell_command": "/usr/bin/open -a 'cmux.app'" }],
+                                "to": [{ "shell_command": "/bin/sh ~/.config/karabiner/scripts/focus-orca a" }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "4",
+                                    "modifiers": { "mandatory": ["option"] }
+                                },
+                                "to": [{ "shell_command": "/bin/sh ~/.config/karabiner/scripts/focus-orca b" }],
                                 "type": "basic"
                             },
                             {
@@ -526,6 +534,14 @@
                                     "modifiers": { "mandatory": ["option"] }
                                 },
                                 "to": [{ "shell_command": "/usr/bin/open -a 'Slack.app'" }],
+                                "type": "basic"
+                            },
+                            {
+                                "from": {
+                                    "key_code": "6",
+                                    "modifiers": { "mandatory": ["option"] }
+                                },
+                                "to": [{ "shell_command": "/usr/bin/open -a 'cmux.app'" }],
                                 "type": "basic"
                             },
                             {

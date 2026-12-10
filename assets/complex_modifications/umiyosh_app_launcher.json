@@ -2,7 +2,7 @@
   "title": "umiyosh app launcher",
   "rules": [
     {
-      "description": "Option app launcher: Arc, iTerm, cmux, Slack, Obsidian",
+      "description": "Option app launcher: Arc, iTerm, Orca, Slack, cmux, Obsidian",
       "manipulators": [
         {
           "type": "basic",
@@ -42,7 +42,21 @@
           },
           "to": [
             {
-              "shell_command": "/usr/bin/open -a 'cmux.app'"
+              "shell_command": "/bin/sh ~/.config/karabiner/scripts/focus-orca a"
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "4",
+            "modifiers": {
+              "mandatory": ["option"]
+            }
+          },
+          "to": [
+            {
+              "shell_command": "/bin/sh ~/.config/karabiner/scripts/focus-orca b"
             }
           ]
         },
@@ -57,6 +71,20 @@
           "to": [
             {
               "shell_command": "/usr/bin/open -a 'Slack.app'"
+            }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "6",
+            "modifiers": {
+              "mandatory": ["option"]
+            }
+          },
+          "to": [
+            {
+              "shell_command": "/usr/bin/open -a 'cmux.app'"
             }
           ]
         },
