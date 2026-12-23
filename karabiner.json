@@ -494,14 +494,14 @@
                         ]
                     },
                     {
-                        "description": "Option app launcher: Arc, iTerm, Orca, Slack, cmux, Obsidian",
+                        "description": "Option app launcher: Dia, iTerm, Orca, Slack, cmux, Obsidian",
                         "manipulators": [
                             {
                                 "from": {
                                     "key_code": "1",
                                     "modifiers": { "mandatory": ["option"] }
                                 },
-                                "to": [{ "shell_command": "/usr/bin/open -a 'Arc.app'" }],
+                                "to": [{ "shell_command": "/usr/bin/open -a 'Dia.app'" }],
                                 "type": "basic"
                             },
                             {
