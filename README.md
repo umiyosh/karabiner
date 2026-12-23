@@ -37,7 +37,7 @@
 | Alt+¥を¥に変更 | `option + ¥` | `¥` |
 | 英数+EでVimで編集 | `英数 + e` | `英数 + a` → `英数 + c` → `~/dotfiles/bin/mgv` |
 | Shift+Ctrl+SpaceをSlack MuteとSuperwhisperに変更 | `shift + control + space` | `shift + 英数 + space` + `shift + control + space` |
-| Arcを起動または前面化 | `かな + 1` | `/usr/bin/open -a 'Arc.app'` |
+| Diaを起動または前面化 | `かな + 1` | `/usr/bin/open -a 'Dia.app'` |
 | iTermを起動または前面化 | `かな + 2` | `/usr/bin/open -a 'iTerm.app'` |
 | アカウントAのOrcaを起動または前面化 | `かな + 3` | `/bin/sh ~/.config/karabiner/scripts/focus-orca a` |
 | アカウントBのOrcaを起動または前面化 | `かな + 4` | `/bin/sh ~/.config/karabiner/scripts/focus-orca b` |
